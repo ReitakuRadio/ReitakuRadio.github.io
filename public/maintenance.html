@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/x-icon" href="assets/img/logo.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="robots" content="noindex">
+  <title>メンテナンス中 | れいたくラジオ</title>
+  <meta name="description" content="れいたくラジオ公式サイトのメンテナンスのお知らせです。">
+  <style>
+    :root{color-scheme:light;--red:#c72f37;--ink:#262626;--muted:#616161;--line:#e3e3e3}
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7;display:flex;flex-direction:column;min-height:100svh}
+    .navbar.scrolled{position:relative;flex-shrink:0;height:80px;z-index:1}
+    .navbar.scrolled .logo img{height:160px;width:160px;max-width:none;object-fit:contain}
+    .nav-container{justify-content:center;gap:60px}
+    .nav-links{flex-direction:row}
+    .nav-links li{margin:0}
+    .nav-links .nav-unavailable{font-weight:700;font-size:.9rem;color:#767b81;white-space:nowrap;cursor:default}
+    .nav-links .btn-primary.nav-unavailable{display:block;background:var(--primary-color);opacity:.6;box-shadow:none;cursor:not-allowed;white-space:nowrap}
+    .mobile-status{display:none}
+    .footer{border-top:1px solid var(--line);color:#62666c;padding:24px 20px;text-align:center;font-size:13px}
+    .footer-content{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .footer-content a{text-decoration:underline;text-underline-offset:3px}
+    .footer-content a:hover{color:var(--primary-color)}
+    .footer-content a:focus-visible{outline:2px solid var(--primary-color);outline-offset:4px}
+    
+    main{flex:1;display:flex;align-items:center;justify-content:center;padding:72px 24px 92px}
+    .notice{width:100%;max-width:790px;text-align:center}
+    .notice h1{font-size:clamp(26px,4.2vw,40px);font-weight:800;line-height:1.45;letter-spacing:.015em;margin:0 0 32px}
+    .notice h1::after{content:"";display:block;width:48px;height:3px;background:var(--red);margin:24px auto 0}
+    .copy{margin:0 0 36px;font-size:16px;line-height:2.05}
+    .copy p{margin:0}
+    .copy p+p{margin-top:16px}
+    .maintenance-time{background:var(--red);color:#fff;padding:21px 24px 23px;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 0 31px;border-radius:2px}
+    .time-label{font-size:16px;font-weight:600}
+    .time-value{font-size:29px;line-height:1.38;letter-spacing:.05em;font-weight:800}
+    .note{font-size:14px;color:var(--muted);line-height:1.85;margin:0 0 26px}
+    .program-link{font-size:14px;color:var(--primary-color);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .program-link:hover{color:var(--red)}
+    .program-link:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+    
+    .mobile-line{display:inline}
+    @media(max-width:760px){
+      html,body{font-size:16px}
+      .navbar.scrolled{height:76px}
+      .navbar.scrolled .logo img{height:132px;width:132px}
+      .nav-container{justify-content:space-between;gap:12px;padding-inline:14px}
+      .nav-links{display:none}
+      .mobile-status{display:block;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+      main{padding:36px 20px 38px;align-items:flex-start}
+      .notice{max-width:520px}
+      .notice h1{font-size:clamp(22px,6.1vw,29px);line-height:1.4;letter-spacing:0;margin-bottom:24px;word-break:keep-all}
+      .mobile-line{display:block}
+      .notice h1::after{width:40px;margin-top:18px}
+      .copy{font-size:clamp(14px,3.85vw,16px);line-height:1.95;margin-bottom:24px;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty}
+      .copy p+p{margin-top:16px}
+      .desktop-break{display:none}
+      .maintenance-time{padding:15px 12px 17px;margin-bottom:21px}
+      .time-label{font-size:14px}
+      .time-value{font-size:clamp(21px,6.2vw,25px);letter-spacing:0;white-space:nowrap}
+      .note{font-size:13px;line-height:1.8;margin-bottom:18px;text-wrap:pretty}
+      .program-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px}
+      .footer{padding:16px 16px;font-size:12px}
+      .footer-content{flex-direction:column;justify-content:center;gap:7px}
+    }
+    @media(max-width:350px){
+      main{padding-inline:14px;padding-top:30px}
+      .copy{font-size:14px}
+      .navbar.scrolled .logo img{height:116px;width:116px}
+    }
+    @media(min-width:761px) and (max-width:940px){
+      .nav-container{gap:20px;justify-content:space-between}
+      .nav-links{position:static;display:flex;width:auto;height:auto;box-shadow:none;background:none;gap:14px}
+      .nav-links .btn-primary.nav-unavailable{font-size:12px;padding:10px 16px}
+      .navbar.scrolled .logo img{height:112px;width:112px}
+    }
+  </style>
+</head>
+<body>
+  <!-- 元サイト public/index.html のナビゲーション。メンテナンス時のためページ移動を無効化。 -->
+  <nav class="navbar scrolled" aria-label="れいたくラジオ ナビゲーション（メンテナンス中）">
+    <div class="container nav-container">
+      <div class="logo"><img src="assets/img/osda.png" alt="れいたくラジオ Supported by 麗澤大学 大学入試・広報課"></div>
+      <ul class="nav-links" aria-label="メンテナンス中のためご利用いただけません">
+        <li><span class="nav-unavailable" aria-disabled="true">About</span></li>
+        <li><span class="nav-unavailable" aria-disabled="true">Works</span></li>
+        <li><span class="nav-unavailable" aria-disabled="true">News</span></li>
+        <li><span class="nav-unavailable" aria-disabled="true">Episodes</span></li>
+        <li><span class="btn-primary nav-unavailable" aria-disabled="true">おたよりフォーム</span></li>
+      </ul>
+      <span class="mobile-status">メンテナンス中</span>
+    </div>
+  </nav>
+  <main>
+    <section class="notice" aria-labelledby="notice-title">
+      <h1 id="notice-title"><span class="mobile-line">ただいま</span><span class="mobile-line">メンテナンス中です。</span></h1>
+      <div class="copy">
+        <p><span class="mobile-line">いつもれいたくラジオをご視聴いただき、</span><span class="mobile-line">誠にありがとうございます。</span></p>
+        <p><span class="mobile-line">現在、Webサイトの</span><span class="mobile-line">アップデート化作業のため、</span><span class="mobile-line">メンテナンス作業を行っております。</span><br class="desktop-break"><span class="mobile-line">ご不便をおかけいたしますが、</span><span class="mobile-line">終了までしばらくお待ちください。</span></p>
+      </div>
+      <div class="maintenance-time">
+        <span class="time-label">メンテナンス終了予定</span>
+        <time class="time-value" datetime="2027-01-03T00:00:00+09:00">2027年1月3日 0：00</time>
+      </div>
+      <p class="note"><span class="mobile-line">メンテナンス終了後に、</span><span class="mobile-line">再度ごアクセスください。</span></p>
+      <a class="program-link" href="https://www.youtube.com/results?search_query=%E3%82%8C%E3%81%84%E3%81%9F%E3%81%8F%E3%83%A9%E3%82%B8%E3%82%AA" target="_blank" rel="noopener noreferrer">YouTubeで番組を探す</a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 ReitakuRadio. All Rights Reserved.</p>
+      <div class="social-links"><a href="https://www.instagram.com/reitakuradio/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    </div>
+  </footer>
+</body>
+</html>
